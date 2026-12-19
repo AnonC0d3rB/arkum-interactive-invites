@@ -10,21 +10,43 @@ build step, framework or shared runtime. Files are served exactly as committed.
 | Invitation | Folder | Notes |
 | --- | --- | --- |
 | Caylin & Cole · Baby Shower | [`invites/caylin-cole-baby-shower-2026`](invites/caylin-cole-baby-shower-2026/) | Client invitation |
-| Kylie & Sean · Wedding — *A Story Worth Unfolding* | [`invites/kylie-sean-wedding-2027`](invites/kylie-sean-wedding-2027/) | Showcase with a fictional couple |
+| Interactive Wedding Invitation: *A Story Worth Unfolding* | [`invites/wedding-story-worth-unfolding`](invites/wedding-story-worth-unfolding/) | Studio showcase, fictional couple |
 
 Live: `https://anonc0d3rb.github.io/arkum-interactive-invites/invites/<folder>/`
 
-### Wedding showcase notes
+## Interactive Wedding Invitation: A Story Worth Unfolding
 
-- A scroll-driven story: an opening card tied with lace, pinned scenes, reveals and parallax.
-  Everything respects `prefers-reduced-motion`.
-- Uses native ES modules (`js/main.js`), which browsers load directly with no bundler.
-- All copy, names and dates are in `js/content/wedding.js`. Integrations (the map link and the
-  RSVP backend switch) are in `js/config.js`.
-- The RSVP runs in demo mode and makes no network requests. It keeps only a minimal receipt
-  (first name, attendance, guest count) in the guest's own browser. A real endpoint can be
-  plugged in through `js/rsvp/adapters.js`.
-- Add `?open` to skip the opening, or `?reduced` to preview reduced motion.
+> **Studio showcase.** The couple, venue and date are fictional, and the RSVP is a demonstration that
+> sends nothing. The wedding date rolls forward by itself, so the countdown stays live.
+
+A wedding invitation that behaves like the printed thing: a lace ribbon settles, a wax seal presses
+down, the cover opens, and the couple's story unfolds as you scroll.
+**[Open the invitation](https://anonc0d3rb.github.io/arkum-interactive-invites/invites/wedding-story-worth-unfolding/)**
+
+![The story on a phone: the couple, timeline, wedding card, evening, photographs, venue, countdown and RSVP](docs/wedding-story.webp)
+
+![Opening sequence: card, lace ribbon, wax seal, hinged cover, inside page](docs/wedding-opening.webp)
+
+- **Physical opening:** a damped spring carries the ribbon, and its velocity drives lift, shadow and
+  flutter. The cover turns on a 3D hinge and the inside page grows into the story.
+- **Scroll storytelling:** pinned scenes, handwritten titles, masked photographs, self-drawing line
+  work and parallax, from a single scroll loop that batches reads before writes.
+- **One content file:** names, dates, story, venue, schedule and guest details live in
+  `js/content/wedding.js`. Weekday, countdown, calendar entries and reply deadline are derived.
+- **Demo RSVP:** validation, guest count, dietary needs and editable replies, behind an adapter ready
+  for a real service.
+- **Tested** at 13 viewports from 320 to 1920 px and through a full guest journey on WebKit, Chrome
+  and Firefox, plus reduced-motion and keyboard runs.
+
+![Desktop layouts: the couple, the evening programme and the photo album](docs/wedding-desktop.webp)
+
+**Stack:** HTML · CSS · vanilla JavaScript (ES modules) · Python image tooling · GitHub Pages. No
+framework, build step or third-party requests.
+
+**Photography:** [Brooke Balentine](https://unsplash.com/@brookebalentine) and
+[Nahima Aparicio](https://unsplash.com/@nahimaaparicio) on Unsplash. See the
+[project README](invites/wedding-story-worth-unfolding/README.md) for customisation and
+[credits](invites/wedding-story-worth-unfolding/CREDITS.md) for every asset and licence.
 
 ## Structure
 
